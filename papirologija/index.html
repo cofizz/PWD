@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d7d7d" />
+  <title>Papirologija</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar__row">
+      <h1 class="appbar__title">
+        <span class="appbar__logo">📄</span> Papirologija
+      </h1>
+      <button id="manageCatsBtn" class="iconbtn" title="Kategorije" aria-label="Kategorije">🏷️</button>
+    </div>
+    <div class="searchwrap">
+      <span class="searchwrap__icon">🔍</span>
+      <input id="search" class="search" type="search" placeholder="Pretraži po imenu…" autocomplete="off" />
+    </div>
+    <div id="catFilter" class="chips chips--filter"></div>
+  </header>
+
+  <main id="main" class="main">
+    <div id="empty" class="empty" hidden>
+      <div class="empty__art">🗂️</div>
+      <h2>Još nema dokumenata</h2>
+      <p>Pritisni <strong>+</strong> da slikaš prvi papir i sačuvaš ga kao PDF.</p>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <button id="fab" class="fab" aria-label="Novi dokument">+</button>
+
+  <!-- Bottom sheet: novi dokument -->
+  <div id="addSheet" class="sheet" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <div class="sheet__grip"></div>
+      <h2 id="addTitle" class="sheet__title">Novi dokument</h2>
+
+      <label class="field__label">Kategorija</label>
+      <div id="addCatChips" class="chips"></div>
+
+      <label class="field__label" for="docName">Ime dokumenta (opciono)</label>
+      <input id="docName" class="input" type="text" placeholder="npr. Nalaz — dr Perić" />
+
+      <label class="field__label">Stranice</label>
+      <div id="pages" class="pages"></div>
+
+      <input id="fileInput" type="file" accept="image/*" capture="environment" multiple hidden />
+      <button id="addPageBtn" class="btn btn--ghost btn--block">📷 Slikaj / dodaj stranicu</button>
+
+      <div class="sheet__actions">
+        <button class="btn btn--text" data-close>Otkaži</button>
+        <button id="saveDocBtn" class="btn btn--primary" disabled>Sačuvaj PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom sheet: detalji dokumenta -->
+  <div id="detailSheet" class="sheet" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true">
+      <div class="sheet__grip"></div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Bottom sheet: upravljanje kategorijama -->
+  <div id="catsSheet" class="sheet" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="catsTitle">
+      <div class="sheet__grip"></div>
+      <h2 id="catsTitle" class="sheet__title">Kategorije</h2>
+      <div class="addcat">
+        <input id="newCatInput" class="input" type="text" placeholder="Nova kategorija…" />
+        <button id="newCatBtn" class="btn btn--primary">Dodaj</button>
+      </div>
+      <ul id="catsList" class="catslist"></ul>
+      <div class="sheet__actions">
+        <button class="btn btn--text" data-close>Zatvori</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
